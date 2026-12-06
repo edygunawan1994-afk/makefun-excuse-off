@@ -1,12 +1,21 @@
 import os
 
+# One line: the name and the naming story in a single image.
 LINE = (
-    "In my defense, I only dropped prod to test the backups — "
-    "they'd reported 'success' for months and deserved a chance to prove it."
+    "Soup, because as a kitten he fell asleep face-first in my soup "
+    "and woke up with a noodle stuck to his forehead."
 )
 
-assert 1 <= len(LINE) + 1 <= 180 and "\n" not in LINE
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+def main() -> None:
+    # Gate self-check: one plain-text line, 1 to 280 characters.
+    assert "\n" not in LINE
+    assert LINE.strip()
+    assert 1 <= len(LINE) <= 280
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+
+
+if __name__ == "__main__":
+    main()
